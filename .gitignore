@@ -1,0 +1,16 @@
+# 원본 댓글·라벨·데이터셋 (댓글 원문 포함, 비공개)
+data/fold-iphone/private/
+# 학습된 모델 가중치 (용량 큼)
+data/fold-iphone/output/model/
+# 전체 예측 결과 (댓글 원문 포함)
+data/fold-iphone/output/predictions.csv
+
+__pycache__/
+*.pyc
+*.tmp
+.idea/
+.venv/
+venv/
+.env
+# 예전 버전 코드 복사본
+research/research/

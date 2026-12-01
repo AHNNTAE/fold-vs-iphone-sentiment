@@ -1,0 +1,44 @@
+{
+  "train": {
+    "sentences": 1399,
+    "comments": 1370,
+    "labels": {
+      "긍정": 325,
+      "부정": 502,
+      "중립": 246,
+      "관계없음": 326
+    },
+    "brands": {
+      "IPHONE": 697,
+      "FOLD": 702
+    }
+  },
+  "validation": {
+    "sentences": 297,
+    "comments": 294,
+    "labels": {
+      "긍정": 88,
+      "부정": 114,
+      "중립": 45,
+      "관계없음": 50
+    },
+    "brands": {
+      "FOLD": 134,
+      "IPHONE": 163
+    }
+  },
+  "test": {
+    "sentences": 304,
+    "comments": 294,
+    "labels": {
+      "긍정": 72,
+      "부정": 116,
+      "중립": 49,
+      "관계없음": 67
+    },
+    "brands": {
+      "FOLD": 160,
+      "IPHONE": 144
+    }
+  }
+}
