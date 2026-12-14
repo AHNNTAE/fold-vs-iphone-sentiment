@@ -17,6 +17,11 @@ STOPWORDS = set("""
 """.split())
 
 
+# Words left out of the frequent-word chart only: they carry no product meaning
+# (time/filler words, YouTuber nicknames). Distinctive-word scores are unaffected.
+FREQUENT_EXCLUDE = set("아직 사람 쓰고 쓰다 보고 저는 생각 리뷰 유튜브 쓰는데 사랑해 같아 두목님 만원".split())
+
+
 def tokens(text):
     out = []
     for token in TOKEN.findall(text.casefold()):
@@ -155,7 +160,8 @@ def eda(top_n=20):
     totals = {b: sum(word_counts[b].values()) or 1 for b in BRANDS}
     vocabulary = set().union(*(word_counts[b] for b in BRANDS))
     for ax, brand in zip(axes, BRANDS):
-        top = word_counts[brand].most_common(top_n)
+        top = [(w, c) for w, c in word_counts[brand].most_common(top_n + len(FREQUENT_EXCLUDE))
+               if w not in FREQUENT_EXCLUDE][:top_n]
         ax.barh([w for w, _ in reversed(top)], [c for _, c in reversed(top)])
         ax.set(title=f"{brand} top {top_n} words", xlabel="Frequency")
         other = [b for b in BRANDS if b != brand][0]
